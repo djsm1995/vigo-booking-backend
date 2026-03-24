@@ -1,0 +1,70 @@
+openapi: 3.0.3
+info:
+  title: Vigo Booking API
+  version: 1.0.0
+paths:
+  /auth/login/customer:
+    post:
+      summary: Login para clientes (pasajeros)
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: OK
+  /auth/login/driver:
+    post:
+      summary: Login para conductores
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: OK
+  /drivers/{driverId}/location:
+    patch:
+      summary: Actualizar ubicación del conductor
+      operationId: updateDriverLocation
+      parameters:
+        - name: driverId
+          in: path
+          required: true
+          schema:
+            type: integer
+            format: int64 # Tip: Agrégale esto para que en Java sea Long automáticamente
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LocationUpdate'
+      responses:
+        '200':
+          description: Ubicación actualizada correctamente
+components:
+  schemas:
+    LoginRequest:
+      type: object
+      required: [dni, password]
+      properties:
+        dni:
+          type: string
+          example: "72123456"
+        password:
+          type: string
+          format: password
+    LocationUpdate:
+      type: object
+      required: [ latitude, longitude ]
+      properties:
+        latitude:
+          type: number
+          format: double
+          example: -12.046374
+        longitude:
+          type: number
+          format: double
+          example: -77.042793
